@@ -1,0 +1,221 @@
+/**
+ * Dashboard Analitik Sentimen - Custom CSS
+ * Styling tambahan untuk dashboard
+ */
+
+/* Custom scrollbar untuk sidebar */
+.sidebar-transition::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-transition::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.sidebar-transition::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.sidebar-transition::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Animasi untuk kartu ringkasan */
+.summary-card {
+    transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Loading spinner untuk chart */
+.chart-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.chart-loading::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Pulse animation untuk status real-time */
+.status-pulse {
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Gradient background untuk word cloud */
+.word-cloud-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Hover effects untuk menu sidebar */
+.sidebar-menu-item {
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.sidebar-menu-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0;
+    background: #3b82f6;
+    transition: width 0.2s ease;
+}
+
+.sidebar-menu-item:hover::before {
+    width: 4px;
+}
+
+/* Responsive design untuk mobile */
+@media (max-width: 768px) {
+    .sidebar-transition {
+        position: fixed;
+        left: -100%;
+        z-index: 50;
+    }
+
+    .sidebar-transition.mobile-open {
+        left: 0;
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+    }
+}
+
+/* Dark mode support (untuk implementasi masa depan) */
+.dark-mode {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
+
+.dark-mode .bg-white {
+    background-color: #374151;
+}
+
+.dark-mode .text-gray-800 {
+    color: #f9fafb;
+}
+
+.dark-mode .text-gray-600 {
+    color: #d1d5db;
+}
+
+/* Chart container responsive */
+.chart-container {
+    min-height: 300px;
+    position: relative;
+}
+
+@media (max-width: 640px) {
+    .chart-container {
+        min-height: 250px;
+    }
+}
+
+/* Custom tooltip untuk chart */
+.chartjs-tooltip {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation untuk data updates */
+.data-update {
+    animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading state untuk dashboard */
+.dashboard-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.dashboard-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f4f6;
+    border-top: 5px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Print styles */
+@media print {
+    .sidebar-transition,
+    .no-print {
+        display: none !important;
+    }
+
+    .chart-container {
+        page-break-inside: avoid;
+    }
+}
